@@ -227,7 +227,7 @@ nav,
 .welcome {
   min-height: 100vh;
   min-height: 100svh;
-  background: #d9ebee url('/campus.webp') 22% center / cover no-repeat;
+  background: #fbfaf4 url('./assets/mist.webp') 30% center / cover no-repeat;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -966,6 +966,7 @@ footer {
     display: none;
   }
   .welcome {
+    background-position: 37% center;
     padding: 36px 4vw;
   }
   .login {
@@ -1278,12 +1279,14 @@ footer {
 }
 @media (max-width: 620px) {
   .welcome {
+    --scene: max(350px, 55svh, 58vw);
+    --inset: clamp(118px, 25svh, 320px);
     background:
-      linear-gradient(transparent 71%, #eef6f5) top / 100% max(51svh, 350px) no-repeat,
-      #eef6f5 url('/campus.webp') 19% top / auto max(51svh, 350px) no-repeat;
+      linear-gradient(transparent 74%, #fcfaf5) center calc(var(--inset) - var(--scene) * 0.69) / 100% var(--scene) no-repeat,
+      #fcfaf5 url('./assets/mist.webp') 17% calc(var(--inset) - var(--scene) * 0.69) / auto var(--scene) no-repeat;
     align-items: flex-start;
     justify-content: center;
-    padding: clamp(155px, 30svh, 360px) 16px 24px;
+    padding: var(--inset) 16px 24px;
   }
   .login {
     padding: 26px;
