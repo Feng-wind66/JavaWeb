@@ -1,0 +1,13 @@
+.git
+.github
+**/target
+**/dist
+**/node_modules
+**/data
+**/*.log
+**/.idea
+**/.vscode
+**/.env*
+**/*.zip
+**/*.docx
+**/*.pdf

@@ -1,0 +1,18 @@
+name: campus-grades
+services:
+  gradebook:
+    image: campus-grades:1.0
+    build: .
+    ports:
+      - "127.0.0.1:${GRADE_PORT:-8080}:8080"
+    volumes:
+      - grades:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "bash", "-ec", "exec 3<>/dev/tcp/127.0.0.1/8080; printf 'GET /api/health HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3; grep -q '200 ' <&3"]
+      interval: 15s
+      timeout: 8s
+      retries: 5
+      start_period: 60s
+volumes:
+  grades:
