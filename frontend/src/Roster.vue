@@ -44,6 +44,10 @@ const visible = computed(() =>
 )
 const actions = { SUBMIT: '提交审核', PUBLISH: '发布成绩', RETURN: '退回修改' }
 const alert = ref('')
+function markChanged() {
+  dirty.value = true
+  alert.value = ''
+}
 function save() {
   if (rows.value.some((r) => invalid(r.usual) || invalid(r.exam))) {
     alert.value = '分数应为 0 到 100 的整数，请检查标红的单元格。'
@@ -116,7 +120,7 @@ function download() {
   <p v-if="sheet.note" class="warning"><AlertTriangle />退回原因　{{ sheet.note }}</p>
   <section class="panel breakdown">
     <div>
-      <span>录入进度</span><strong>{{ marked.length }} / {{ rows.length }}</strong>
+      <span>未录齐人数</span><strong>{{ rows.length - marked.length }}</strong>
     </div>
     <div>
       <span>平均分</span
@@ -176,7 +180,11 @@ function download() {
             <td>
               <b>{{ r.name }}</b>
             </td>
-            <td v-for="key in ['usual', 'exam']" :key="key">
+            <td
+              :data-label="key === 'usual' ? '平时分' : '期末分'"
+              v-for="key in ['usual', 'exam']"
+              :key="key"
+            >
               <input
                 v-if="editable"
                 :aria-label="r.name + (key === 'usual' ? '平时分' : '期末分')"
@@ -187,15 +195,12 @@ function download() {
                 step="1"
                 v-model.number="r[key]"
                 placeholder="—"
-                @input="
-                  dirty = true;
-                  alert = ''
-                "
+                @input="markChanged"
                 :class="{ invalid: invalid(r[key]) }"
               />
               <template v-else>{{ r[key] ?? '—' }}</template>
             </td>
-            <td>
+            <td class="total" data-label="总评">
               <b :class="{ bad: present(total(r)) && total(r) < 60 }">{{ total(r) ?? '—' }}</b>
             </td>
             <td>

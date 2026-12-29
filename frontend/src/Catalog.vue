@@ -58,11 +58,13 @@ function save() {
       </button>
     </div>
     <div class="panelHead filters">
-      <div class="field"><Search /><input v-model="q" type="search" :placeholder="'搜索' + labels[tab]" /></div>
+      <div class="field">
+        <Search /><input v-model="q" type="search" :placeholder="'搜索' + labels[tab]" />
+      </div>
       <button class="primary" @click="add"><Plus />新增{{ labels[tab] }}</button>
     </div>
     <div class="scroll">
-      <table>
+      <table :class="{ catalogList: tab !== 'majors' }">
         <thead>
           <tr>
             <th v-for="(v, k) in columns[tab]" :key="k">{{ v }}</th>
@@ -70,7 +72,7 @@ function save() {
         </thead>
         <tbody>
           <tr v-for="row in list" :key="row.id">
-            <td v-for="(v, k) in columns[tab]" :key="k">{{ content(row, k) }}</td>
+            <td v-for="(v, k) in columns[tab]" :key="k" :data-label="v">{{ content(row, k) }}</td>
           </tr>
         </tbody>
       </table>
