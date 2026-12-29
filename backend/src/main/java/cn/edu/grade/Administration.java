@@ -102,7 +102,6 @@ class Administration {
                     input.teacher_id())
                 == 1,
             "请选择任课教师");
-        // 开课时创建班级名册快照。后续注册的学生不影响已开课的历史记录。
         Long id =
             db.queryForObject(
                 """

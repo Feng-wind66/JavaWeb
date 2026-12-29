@@ -32,7 +32,7 @@ const bands = computed(() =>
     [90, 100, '90–100'],
   ].map(([lo, hi, label]) => ({ label, n: marked.value.filter((v) => v >= lo && v <= hi).length })),
 )
-// 按已保存的分数筛选。录入首位数字时保留正在编辑的行，避免输入框失焦。
+// 按已保存的分数筛选，避免输入中途行消失。
 const visible = computed(() =>
   rows.value.filter((r, i) => {
     const saved = props.sheet.rows[i].total

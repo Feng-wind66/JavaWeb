@@ -21,7 +21,6 @@ public class GradebookApplication {
     return new BCryptPasswordEncoder();
   }
 
-  // 建表幂等；只有空库执行示例 DML，重启时保留教师修改和复核记录。
   @Bean
   ApplicationRunner seed(JdbcTemplate db, TransactionTemplate tx) {
     return args ->

@@ -12,7 +12,6 @@ class GradeMapper {
     this.db = db;
   }
 
-  // 各角色共用的开课信息。学生查询只联结自己的已发布成绩。
   static final String BASE =
       """
       select o.id, o.term, o.weight, o.version, o.status,

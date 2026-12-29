@@ -33,7 +33,7 @@ class GradeService {
     return Map.of("version", row.get("version"), "rows", mapper.roster(id));
   }
 
-  // 行锁串行化写操作，版本号阻止过期浏览器页面覆盖较新的内容。
+  // 版本号防止旧页面覆盖新成绩。
   private String lock(User user, long id, Integer expected) {
     var row = mapper.requireOffering(user, id, true);
     if (!Objects.equals(expected, row.get("version"))) throw new ApiError(409, "该成绩单已经更新，请刷新后重试");

@@ -1,4 +1,3 @@
--- 仅在空库执行一次。示例账号均为虚构，密码 Grade@2026，独立 BCrypt 盐。
 INSERT INTO major (id,name) VALUES
 (1,'软件工程'),
 (2,'计算机科学与技术'),

@@ -119,7 +119,6 @@ class GradebookTest {
                 .collect(Collectors.joining(",")));
     t.send(path + "scores", batch, 200);
     t.send(path + "scores", batch, 409);
-    // 65×30%+60×70%=61.5，四舍五入后为 62。
     assertEquals(
         62,
         db.queryForObject(

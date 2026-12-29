@@ -42,7 +42,6 @@ export async function api(path, method = 'GET', data) {
   }
   return body
 }
-// 保存成带 BOM 的 UTF-8 CSV。引号转义，并避免电子表格执行以特殊符号开头的内容。
 export function csv(filename, rows) {
   const quote = (value) => {
     let s = String(value ?? '')
