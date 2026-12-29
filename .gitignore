@@ -1,0 +1,16 @@
+target/
+node_modules/
+dist/
+data/
+*.log
+*.db
+*.class
+*.jar
+.idea/
+.vscode/
+*.iml
+.env
+*.zip
+*.docx
+*.pdf
+.DS_Store
